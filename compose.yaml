@@ -1,0 +1,26 @@
+# docker compose up --build  ->  http://localhost:8080
+services:
+  tienda:
+    build: .
+    ports: ["127.0.0.1:8080:80"]
+    environment:
+      DB_HOST: base
+      DB_NAME: marketapp
+      DB_USER: postgres
+      DB_PASSWORD: solo-para-desarrollo
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      DEMO_PASSWORD: ${DEMO_PASSWORD:-}
+    depends_on:
+      base: { condition: service_healthy }
+  base:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_PASSWORD: solo-para-desarrollo
+    volumes: ["datos:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 2s
+      retries: 20
+volumes:
+  datos:

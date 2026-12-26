@@ -1,0 +1,16 @@
+# Publicación en Render. Los valores se escriben en su panel, no aquí.
+services:
+  - type: web
+    name: market-app
+    runtime: docker
+    plan: free
+    envVars:
+      - { key: DB_HOST, sync: false }
+      - { key: DB_PORT, value: "5432" }
+      - { key: DB_NAME, value: postgres }
+      - { key: DB_USER, sync: false }
+      - { key: DB_PASSWORD, sync: false }
+      - { key: DB_SSLMODE, value: require }
+      - { key: ADMIN_EMAIL, sync: false }
+      - { key: ADMIN_PASSWORD, sync: false }
+      - { key: DEMO_PASSWORD, sync: false }

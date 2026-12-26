@@ -1,0 +1,9 @@
+{
+    "name": "nekoyanten/market-app",
+    "description": "Feria en línea para emprendimientos del barrio, con PHP y PostgreSQL",
+    "type": "project",
+    "license": "GPL-3.0-only",
+    "require": { "php": ">=8.2", "ext-pdo_pgsql": "*", "ext-gd": "*", "ext-mbstring": "*" },
+    "require-dev": { "phpunit/phpunit": "^11.5" },
+    "scripts": { "test": "phpunit" }
+}
