@@ -94,7 +94,7 @@ $here = $path . (!empty($filters['ofertas']) ? '?ofertas=1' : '');
     </aside>
   <?php endif ?>
 
-  <footer><p>Proyecto de demostración: los emprendimientos son inventados y los pedidos no se cobran. Usa datos de prueba.</p><p>De datos dispersos a algo con forma. <a href="https://nekoyanten.github.io/">Nicolas Yantén</a></p></footer>
+  <footer><p>Proyecto de demostración: los emprendimientos son inventados y los pedidos no se cobran. Usa datos de prueba.</p><p>De datos dispersos a algo con forma. <a href="https://nekoyanten.github.io/">Nicolas Yanten</a></p></footer>
   <p class="aviso-flotante" id="aviso" role="status"><?= e($notice) ?></p>
 </body>
 </html>
